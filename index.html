@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoneyWise</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">💰 MoneyWise</div>
+    <button class="nav-item active" data-page="home">⌂ Главная</button>
+    <button class="nav-item" data-page="lessons">📚 Уроки</button>
+    <button class="nav-item" data-page="expenses">💳 Мои расходы</button>
+    <button class="nav-item" data-page="analytics">📊 Аналитика</button>
+    <button class="nav-item" data-page="goals">🎯 Мои цели</button>
+    <button class="nav-item" data-page="premium">🔒 Premium</button>
+  </aside>
+
+  <main class="main-area">
+    <header class="mobile-header">
+      <div class="brand">💰 MoneyWise</div>
+      <button class="premium-pill" data-page="premium">🔒 Premium</button>
+    </header>
+
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <h1>Добро пожаловать 👋</h1>
+        <h1>MoneyWise</h1>
+        <div class="summary-card">
+          <span>Сегодняшние расходы</span>
+          <strong id="today-total">₸0</strong>
+          <div class="summary-meta">
+            <span>🎓 <b id="lesson-progress">3/12</b> уроков</span>
+            <span>⚡ <b id="points">30</b> очков</span>
+            <span>🎯 <b id="goal-count">1</b> целей</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="section-heading">
+          <h2>Мои цели</h2>
+          <button class="text-button" data-page="goals">Все →</button>
+        </div>
+        <div id="home-goals" class="goal-preview"></div>
+
+        <div class="section-heading">
+          <h2>Последние расходы</h2>
+          <button class="text-button" data-page="expenses">Все →</button>
+        </div>
+        <div id="home-expenses" class="stack"></div>
+
+        <div class="section-heading">
+          <h2>Продолжить обучение</h2>
+          <button class="text-button" data-page="lessons">Все уроки →</button>
+        </div>
+        <article class="lesson-card">
+          <div class="icon-tile green">🐷</div>
+          <div class="grow">
+            <b>Основы накопления</b>
+            <p>Как начать копить деньги с нуля</p>
+          </div>
+          <button class="round-check" data-lesson="0">✓</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="page-lessons" class="page">
+      <div class="page-hero blue">
+        <h1>Уроки 📚</h1>
+        <p>3 пройдено · <span id="lesson-points">30</span> очков · 6 бесплатных</p>
+      </div>
+      <div class="content">
+        <div class="filters" id="lesson-filters">
+          <button class="filter active" data-filter="all">Все</button>
+          <button class="filter" data-filter="free">Бесплатные</button>
+          <button class="filter" data-filter="premium">Premium</button>
+          <button class="filter" data-filter="done">Пройденные</button>
+        </div>
+        <div id="lesson-list" class="stack"></div>
+      </div>
+    </section>
+
+    <section id="page-expenses" class="page">
+      <div class="page-hero magenta">
+        <h1>Мои расходы 💳</h1>
+        <p>Всего потрачено</p>
+        <strong id="all-expenses-total">₸0</strong>
+      </div>
+      <div class="content">
+        <div class="section-heading">
+          <h2>История расходов</h2>
+          <button class="primary-button" id="open-expense-form">＋ Добавить</button>
+        </div>
+        <div id="expense-list" class="stack"></div>
+      </div>
+    </section>
+
+    <section id="page-analytics" class="page">
+      <div class="page-hero magenta">
+        <h1>Аналитика 📊</h1>
+        <p>Всего потрачено</p>
+        <strong id="analytics-total">₸0</strong>
+      </div>
+      <div class="content">
+        <article class="panel">
+          <h2>По категориям</h2>
+          <canvas id="expense-chart"></canvas>
+        </article>
+        <div id="category-list" class="stack"></div>
+      </div>
+    </section>
+
+    <section id="page-goals" class="page">
+      <div class="page-hero blue">
+        <h1>Мои цели 🎯</h1>
+        <p>Планируй накопления шаг за шагом</p>
+      </div>
+      <div class="content">
+        <div class="section-heading">
+          <h2>Мои цели</h2>
+          <button class="primary-button" id="open-goal-form">＋ Новая цель</button>
+        </div>
+        <div id="goal-list" class="stack"></div>
+      </div>
+    </section>
+
+    <section id="page-premium" class="page">
+      <div class="page-hero purple">
+        <h1>Premium 🔒</h1>
+        <p>Больше знаний — больше возможностей</p>
+      </div>
+      <div class="content premium-content">
+        <article class="price-card">
+          <div class="price">990 <small>₸/месяц</small></div>
+          <p>Полный доступ ко всем 12 урокам, стратегиям и инструментам финансовой грамотности.</p>
+          <span class="green-text">✓ Отмена в любой момент</span>
+          <button class="primary-button full" id="premium-demo">Попробовать Premium</button>
+        </article>
+        <article class="panel">
+          <h2>Почему Premium? 🤔</h2>
+          <p>Бесплатные уроки дают основы финансовой грамотности. Premium уроки раскрывают продвинутые стратегии инвестирования, налоговые лайфхаки и методы приумножения капитала.</p>
+        </article>
+        <div id="premium-lessons" class="stack"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom-nav">
+  <button class="active" data-page="home">⌂<span>Главная</span></button>
+  <button data-page="lessons">📚<span>Уроки</span></button>
+  <button data-page="expenses">💳<span>Расходы</span></button>
+  <button data-page="analytics">📊<span>Анализ</span></button>
+  <button data-page="goals">🎯<span>Цели</span></button>
+</nav>
+
+<dialog id="expense-dialog">
+  <form id="expense-form">
+    <div class="dialog-head">
+      <h2>Новый расход</h2>
+      <button type="button" class="close-dialog" data-close="expense-dialog">×</button>
+    </div>
+    <label>Название
+      <input name="title" required placeholder="Например, обед">
+    </label>
+    <label>Сумма (₸)
+      <input name="amount" type="number" min="1" required>
+    </label>
+    <label>Категория
+      <select name="category">
+        <option>Еда</option>
+        <option>Транспорт</option>
+        <option>Развлечения</option>
+        <option>Покупки</option>
+        <option>Образование</option>
+        <option>Другое</option>
+      </select>
+    </label>
+    <label>Дата
+      <input name="date" type="date" required>
+    </label>
+    <button class="primary-button full" type="submit">Сохранить расход</button>
+  </form>
+</dialog>
+
+<dialog id="goal-dialog">
+  <form id="goal-form">
+    <div class="dialog-head">
+      <h2>Новая цель</h2>
+      <button type="button" class="close-dialog" data-close="goal-dialog">×</button>
+    </div>
+    <label>Название
+      <input name="title" required placeholder="Например, новый ноутбук">
+    </label>
+    <label>Нужно накопить (₸)
+      <input name="target" type="number" min="1" required>
+    </label>
+    <label>Уже накоплено (₸)
+      <input name="saved" type="number" min="0" value="0">
+    </label>
+    <button class="primary-button full" type="submit">Создать цель</button>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
